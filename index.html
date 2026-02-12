@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gaurav Sharma | AI & DevOps Portfolio</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg: #ffffff;
+            --section-bg: #f8f9fa;
+            --text: #2d2d2d;
+            --accent: #d4c7b0;
+            --accent-glow: rgba(212, 199, 176, 0.4);
+            --transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        [data-theme="dark"] {
+            --bg: #121212;
+            --section-bg: #1a1a1a;
+            --text: #f5f5f7;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            transition: background 0.5s ease;
+        }
+
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            top: 0;
+            left: 0;
+            opacity: 0.5;
+        }
+
+        nav {
+            position: fixed;
+            width: 100%;
+            padding: 1.2rem 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(15px);
+            background: rgba(255, 255, 255, 0.7);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: inherit;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropbtn {
+            background: none;
+            border: none;
+            color: inherit;
+            font-weight: 500;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-family: 'Inter', sans-serif;
+            padding: 10px 0;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            background-color: var(--bg);
+            min-width: 180px;
+            box-shadow: 0px 15px 35px rgba(0,0,0,0.1);
+            z-index: 1;
+            border-radius: 8px;
+            overflow: hidden;
+            top: 100%; 
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .dropdown-content a {
+            color: var(--text);
+            padding: 14px 20px;
+            text-decoration: none;
+            display: block;
+            text-align: left;
+            font-size: 0.85rem;
+        }
+
+        .dropdown-content a:hover {
+            background-color: var(--section-bg);
+            color: var(--accent);
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            perspective: 1000px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 10vw, 6rem);
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 600;
+        }
+
+        .intro-container {
+            max-width: 800px;
+            margin: 0 auto 4rem auto;
+            text-align: center;
+            padding: 0 10%;
+        }
+
+        .intro-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: var(--text);
+            font-weight: 300;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            padding: 0 10%;
+        }
+
+        .resume-card {
+            background: var(--bg);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid rgba(212, 199, 176, 0.2);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            transform-style: preserve-3d;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .resume-card:hover {
+            transform: translateY(-15px) rotateX(2deg) rotateY(2deg);
+            box-shadow: 0 30px 60px rgba(212, 199, 176, 0.3);
+            border-color: var(--accent);
+        }
+
+        .skill-group { margin-bottom: 3rem; }
+        
+        .skill-group h3 {
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .skill-tag {
+            display: inline-block;
+            padding: 0.5rem 1.2rem;
+            margin: 0.4rem;
+            background: var(--section-bg);
+            border-radius: 4px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .skill-tag:hover {
+            background: var(--accent);
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(212, 199, 176, 0.2);
+        }
+
+        .theme-toggle {
+            width: 60px;
+            height: 30px;
+            background: var(--accent);
+            border-radius: 30px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .toggle-ball {
+            width: 24px;
+            height: 24px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            transition: 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        [data-theme="dark"] .toggle-ball { left: 33px; }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 40px;
+            border-left: 2px solid var(--accent);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -9px;
+            top: 0;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+
+        #scrollTop {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        #scrollTop.active { opacity: 1; transform: translateY(-10px); }
+    </style>
+</head>
+<body>
+
+    <div id="particles-js"></div>
+    <div id="scrollTop" onclick="window.scrollTo(0,0)"><i class="fas fa-chevron-up"></i></div>
+
+    <nav>
+        <div class="logo"><strong>GS.</strong></div>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#skills">Skillset</a>
+            <a href="#projects">Projects</a>
+            
+            <div class="dropdown">
+                <button class="dropbtn">More <i class="fas fa-chevron-down" style="font-size: 0.7rem;"></i></button>
+                <div class="dropdown-content">
+                    <a href="#certs">Certifications</a>
+                    <a href="#achievements">Achievements</a>
+                    <a href="#experience">Experience</a>
+                    <a href="#education">Education</a>
+                    <a href="#contact">Contact</a>
+                </div>
+            </div>
+
+            <div class="theme-toggle" onclick="document.body.getAttribute('data-theme') === 'dark' ? document.body.setAttribute('data-theme', 'light') : document.body.setAttribute('data-theme', 'dark')">
+                <div class="toggle-ball"></div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <h1 data-aos="zoom-out-up">Gaurav Sharma</h1>
+        <p data-aos="fade-up" data-aos-delay="200">AI/ML & DevOps • B.Tech CSE</p>
+        <div style="margin-top: 2rem;" data-aos="fade-up" data-aos-delay="400">
+            <a href="https://drive.google.com/file/d/1FvF1-ycXv15NT4_SiTF38OQW31t3SMhI/view?usp=sharing" target="_blank" style="padding: 1rem 2rem; border: 2px solid var(--accent); text-decoration: none; color: inherit; border-radius: 5px; font-weight: 600;">DOWNLOAD CV</a>
+        </div>
+    </header>
+
+    <section id="about" style="padding: 100px 0;">
+        <div class="intro-container" data-aos="fade-up">
+            <p class="intro-text">
+                Hi, I'm <strong>Gaurav Sharma</strong>, a B.Tech CSE student at <strong>Lovely Professional University</strong> specializing in AI, Machine Learning, and DevOps. I focus on transforming data into intelligent insights and engineering reliable, production-ready systems. I’m actively seeking opportunities to collaborate, learn, and contribute to impactful technology-driven projects.
+            </p>
+        </div>
+    </section>
+
+    <section id="skills" style="padding: 50px 0 100px 0;">
+        <h2 class="section-title" data-aos="fade-up">Core Competencies</h2>
+        <div style="text-align: center; padding: 0 10%;">
+            <div class="skill-group" data-aos="fade-up">
+                <h3>Languages</h3>
+                <div class="skill-tag">Python</div>
+                <div class="skill-tag">C</div>
+                <div class="skill-tag">Java</div>
+                <div class="skill-tag">JavaScript</div>
+            </div>
+
+            <div class="skill-group" data-aos="fade-up">
+                <h3>Frameworks & Web</h3>
+                <div class="skill-tag">Django</div>
+                <div class="skill-tag">Next.js</div>
+                <div class="skill-tag">React</div>
+                <div class="skill-tag">Genkit (Google AI)</div>
+                <div class="skill-tag">Tailwind CSS</div>
+                <div class="skill-tag">ShadCN UI</div>
+                <div class="skill-tag">HTML & CSS</div>
+            </div>
+
+            <div class="skill-group" data-aos="fade-up">
+                <h3>Tools & Platforms</h3>
+                <div class="skill-tag">Linux Administration</div>
+                <div class="skill-tag">Automation Anywhere</div>
+                <div class="skill-tag">RPA</div>
+                <div class="skill-tag">Tableau</div>
+                <div class="skill-tag">Hadoop</div>
+                <div class="skill-tag">Firebase</div>
+                <div class="skill-tag">GitHub</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" style="background: var(--section-bg); padding: 100px 0;">
+        <h2 class="section-title" data-aos="fade-up">Living Projects</h2>
+        <div class="grid-container">
+            <a href="https://github.com/shadyshaw09/Carrer-Compass" target="_blank" class="resume-card" data-tilt data-aos="fade-right">
+                <small>MAY 2025</small>
+                <h3>Career Compass</h3>
+                <p>AI-driven career platform with personalized resume analysis, ATS optimization, and mock interview simulators.</p>
+                <div style="margin-top: 1rem;">
+                    <span class="skill-tag">Next.js</span> <span class="skill-tag">Genkit</span>
+                </div>
+            </a>
+            <a href="https://github.com/shadyshaw09/AI-Driven-Framework-for-Detection-of-High-Severity-Vulnerabilitie-in-OEM-Firmware" target="_blank" class="resume-card" data-tilt data-aos="fade-up">
+                <small>NOV 2024</small>
+                <h3>OS Process Debugging Toolkit</h3>
+                <p>Real-time process monitor for PIDs, thread hierarchies, and performance bottleneck tracking.</p>
+                <div style="margin-top: 1rem;">
+                    <span class="skill-tag">C++</span> <span class="skill-tag">Linux APIs</span>
+                </div>
+            </a>
+            <a href="https://github.com/shadyshaw09/Fake-news-detection" target="_blank" class="resume-card" data-tilt data-aos="fade-left">
+                <small>JAN 2024</small>
+                <h3>Fake News Detection Engine</h3>
+                <p>Machine learning system utilizing Logistic Regression and Random Forest to classify articles.</p>
+                <div style="margin-top: 1rem;">
+                    <span class="skill-tag">Python</span> <span class="skill-tag">Scikit-learn</span>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <section id="certs" style="padding: 100px 0;">
+        <h2 class="section-title" data-aos="fade-up">Professional Certifications</h2>
+        <div class="grid-container">
+            <a href="https://drive.google.com/file/d/1hsAzejNAp4uf-GoBvChBNy8O4oPzVKAh/view?usp=drive_link" target="_blank" class="resume-card" data-tilt data-aos="fade-right">
+                <small>ACADEMIC</small>
+                <h3>Computational Theory: Language Principle & Finite Automata Theory</h3>
+                <p>Study of formal language principles and finite state machines.</p>
+            </a>
+            <a href="https://drive.google.com/file/d/1hCFH-mxRrrHAstsL0nURmoeTu80TOLcQ/view?usp=drive_link" target="_blank" class="resume-card" data-tilt data-aos="fade-up">
+                <small>AI & LLM</small>
+                <h3>ChatGPT-4 Prompt Engineering: ChatGPT, Generative AI & LLM</h3>
+                <p>Specialization in optimizing generative AI workflows.</p>
+            </a>
+            <a href="https://drive.google.com/file/d/1oCOVrSpqy8GgNMHmwpLUi4IvWUeUoeVq/view?usp=drive_link" target="_blank" class="resume-card" data-tilt data-aos="fade-up">
+                <small>NO-CODE AI</small>
+                <h3>Build Generative AI Apps and Solutions with No-Code Tool</h3>
+                <p>Developing AI-integrated solutions using visual frameworks.</p>
+            </a>
+            <a href="https://drive.google.com/file/d/1yBBKaBdfywi9t-zUdOfHBnw2cqLILpMA/view?usp=drive_link" target="_blank" class="resume-card" data-tilt data-aos="fade-left">
+                <small>GEN AI TOOLS</small>
+                <h3>Master Generative AI & Generative AI tools (ChatGPT & more)</h3>
+                <p>Mastery over modern generative toolsets.</p>
+            </a>
+        </div>
+    </section>
+
+    <section id="achievements" style="background: var(--section-bg); padding: 100px 0;">
+        <h2 class="section-title" data-aos="fade-up">Key Achievements</h2>
+        <div style="padding: 0 20%;">
+            <div class="timeline-item" data-aos="fade-left">
+                <h4>Event Manager | UNYC (University Club)</h4>
+                <p>Mar 2024 - Present</p>
+                <p>Led the planning and execution of major club events including Vitharkh, Samvaad 1.0 & 2.0, Vachan 1.0, and Clash of Words. Fostered campus culture through strategic event curation and collaborative teamwork.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience" style="padding: 100px 0;">
+        <h2 class="section-title" data-aos="fade-up">Professional Experience</h2>
+        <div style="padding: 0 20%;">
+            <div class="timeline-item" data-aos="fade-left">
+                <h4>Academor | Web Development</h4>
+                <p>Aug 2024 - Sep 2024</p>
+                <p>Developed Weather App using APIs and optimized resume-building platforms. Received Outstanding Performance certificate for leading design projects.</p>
+                <small>HTML, CSS, JS</small>
+            </div>
+            <div class="timeline-item" data-aos="fade-left" data-aos-delay="200">
+                <h4>Cipher Schools | Full Stack Development</h4>
+                <p>May 2024 - Jun 2024</p>
+                <p>Engineered Django backends, increasing performance by 30%. Recognized for outstanding performance in backend optimization.</p>
+                <small>Python, Django</small>
+            </div>
+        </div>
+    </section>
+
+    <section id="education" style="background: var(--section-bg); padding: 100px 0;">
+        <h2 class="section-title" data-aos="fade-up">Education Journey</h2>
+        <div style="padding: 0 20%;">
+            <div class="timeline-item" data-aos="fade-left">
+                <h4>Lovely Professional University</h4>
+                <p>Aug 2023 - Present</p>
+                <p>Bachelor of Technology in Computer Science and Engineering | Phagwara, Punjab</p>
+            </div>
+            <div class="timeline-item" data-aos="fade-left" data-aos-delay="200">
+                <h4>DAV Lkb (CBSE) - Class XII</h4>
+                <p>May 2022 - 2023</p>
+                <p>Intermediate | Percentage: 68%</p>
+            </div>
+            <div class="timeline-item" data-aos="fade-left" data-aos-delay="300">
+                <h4>DAV Lkb (CBSE) - Class X</h4>
+                <p>May 2019 - 2020</p>
+                <p>Matriculation | Percentage: 83%</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" style="padding: 80px 10%; text-align: center;">
+        <h3 class="section-title" data-aos="zoom-in">Contact</h3>
+        <p style="margin: 1rem 0;">+91-7876735789</p>
+        <p>gauravsharmafrom2004@gmail.com</p>
+        <div style="margin-top: 2rem;">
+            <a href="https://github.com/shadyshawo9" target="_blank" style="margin: 0 1rem; font-size: 1.5rem; color: inherit;"><i class="fab fa-github"></i></a>
+            <a href="https://linkedin.com/in/gaurav-sharma-dev19" target="_blank" style="margin: 0 1rem; font-size: 1.5rem; color: inherit;"><i class="fab fa-linkedin"></i></a>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.0/vanilla-tilt.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: false });
+        VanillaTilt.init(document.querySelectorAll(".resume-card"), { max: 10, speed: 400, glare: true, "max-glare": 0.1 });
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const btn = document.getElementById('scrollTop');
+            if (scrolled > 400) btn.classList.add('active');
+            else btn.classList.remove('active');
+        });
+        particlesJS("particles-js", {
+            "particles": {
+                "number": { "value": 60 },
+                "color": { "value": "#d4c7b0" },
+                "move": { "enable": true, "speed": 1.5 }
+            }
+        });
+    </script>
+</body>
+</html>
